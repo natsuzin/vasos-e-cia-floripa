@@ -1,0 +1,134 @@
+.abertura {
+  /* Tamanho do vaso e quanto dele fica escondido abaixo do retângulo. */
+  --tamanho-do-vaso: min(54vw, 96svh, 53rem);
+  --parte-cortada: 0.3;
+  --distancia-da-direita: clamp(0rem, 4vw, 5rem);
+
+  position: relative;
+  z-index: 2;
+  height: clamp(32rem, calc(100svh - var(--altura-cabecalho) - 5rem), 46rem);
+  margin-inline: var(--margem-pagina);
+}
+
+.retangulo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  background: var(--degrade-panfleto);
+}
+
+.palco {
+  position: absolute;
+  right: var(--distancia-da-direita);
+  bottom: calc(var(--tamanho-do-vaso) * var(--parte-cortada) * -1);
+  width: var(--tamanho-do-vaso);
+  max-width: none;
+  aspect-ratio: 1;
+}
+
+.vaso {
+  filter: drop-shadow(14px 22px 22px rgb(6 64 31 / 0.35));
+}
+
+.folhas {
+  pointer-events: none;
+  filter: drop-shadow(8px 16px 12px rgb(4 34 17 / 0.42));
+  transform: translate(var(--paralaxe-x, 0), var(--paralaxe-y, 0));
+  transition: transform 0.5s var(--curva-suave);
+}
+
+/* Cada etapa cresce por cima da anterior, que só some depois. */
+.folha {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  transform: scale(0.72) rotate(-10deg);
+  transform-origin: 50% 48%;
+}
+
+.atual {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s ease-out,
+    transform 0.9s var(--curva-suave);
+}
+
+.passada {
+  transform: scale(1.04);
+  transition:
+    opacity 0.3s ease-in 0.3s,
+    transform 0.6s ease-out;
+}
+
+.chamada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  width: min(44%, 35rem);
+  height: 100%;
+  margin-left: clamp(1.5rem, 4.5vw, 4.5rem);
+}
+
+.chamada h1 {
+  color: var(--cor-mata);
+  font-size: var(--texto-gigante);
+  line-height: 0.95;
+}
+
+.chamada p {
+  max-width: 27rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.repetir {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-mata);
+  font: 600 1.0625rem var(--fonte-titulo);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.repetir:disabled {
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .abertura {
+    --tamanho-do-vaso: min(112vw, 31rem);
+    --parte-cortada: 0.34;
+    --distancia-da-direita: calc(50% - var(--tamanho-do-vaso) / 2);
+
+    height: calc(23.5rem + var(--tamanho-do-vaso) * 0.62);
+  }
+
+  .chamada {
+    justify-content: flex-start;
+    gap: 1rem;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 1.75rem 1.25rem 0;
+  }
+
+  .chamada p {
+    font-size: 1.125rem;
+  }
+}

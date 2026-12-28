@@ -1,0 +1,80 @@
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding: clamp(5rem, 9vw, 8rem) var(--margem-pagina) var(--espaco-secao);
+}
+
+/* A foto preenche a largura do painel e só as cabeças passam do topo. */
+.retrato {
+  position: relative;
+  clip-path: inset(-20% 0 0 0 round 0 0 var(--raio-grande) var(--raio-grande));
+}
+
+.retrato::before {
+  content: '';
+  position: absolute;
+  inset: 24% 0 0;
+  border-radius: var(--raio-grande);
+  background: var(--cor-broto);
+}
+
+/* Sombras chapadas nas cores do panfleto, no contorno da foto. */
+.retrato img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(-14px -8px 0 var(--cor-folha))
+    drop-shadow(-14px -8px 0 var(--cor-contorno));
+}
+
+.texto {
+  /* Espaço para as folhas da abertura, que passam por cima desta seção. */
+  padding-top: clamp(0rem, 13vw, 12rem);
+}
+
+.texto h2,
+.texto h3 {
+  color: var(--cor-mata);
+}
+
+.destaque {
+  margin-top: 1.25rem;
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+  margin-top: 2.25rem;
+}
+
+.lista p {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1000px) {
+  .lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 13rem;
+  }
+
+  .retrato {
+    max-width: 24rem;
+  }
+
+  .texto {
+    padding-top: 0;
+  }
+}

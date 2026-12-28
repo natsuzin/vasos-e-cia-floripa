@@ -1,0 +1,112 @@
+.secao {
+  --altura-maxima: clamp(19rem, 32vw, 27rem);
+  --altura-do-nome: 5.5rem;
+
+  padding-block: var(--espaco-secao) 0;
+  background: white;
+}
+
+.introducao,
+.detalhes {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding-inline: var(--margem-pagina);
+}
+
+.introducao h2 {
+  max-width: 44rem;
+  color: var(--cor-mata);
+}
+
+.introducao p {
+  max-width: 23rem;
+}
+
+.prateleira {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding: 1.5rem max(var(--margem-pagina), calc((100% - var(--largura-conteudo)) / 2)) 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  background: linear-gradient(var(--cor-broto), var(--cor-broto)) bottom / 100% 7.5rem
+    no-repeat;
+}
+
+.prateleira li {
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.planta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-mata-funda);
+  cursor: pointer;
+}
+
+.planta img {
+  width: auto;
+  max-width: none;
+  height: calc(var(--altura-maxima) * var(--altura-relativa));
+  transform-origin: bottom;
+  transition: transform 0.5s var(--curva-suave);
+}
+
+.planta:hover img {
+  transform: rotate(-1.5deg);
+}
+
+.planta[aria-pressed='true'] img {
+  transform: scale(1.06);
+}
+
+.planta span {
+  display: grid;
+  place-items: center;
+  height: var(--altura-do-nome);
+  font: 600 1.0625rem/1.2 var(--fonte-titulo);
+}
+
+.planta[aria-pressed='true'] span {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+
+.detalhes {
+  align-items: center;
+  padding-block: 2.25rem;
+}
+
+.detalhes p {
+  margin-top: 0.5rem;
+  max-width: 38rem;
+}
+
+.detalhes h3 {
+  color: var(--cor-mata);
+}
+
+@media (max-width: 760px) {
+  .introducao,
+  .detalhes {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .detalhes > div {
+    min-height: 8.5rem;
+  }
+}

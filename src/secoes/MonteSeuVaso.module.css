@@ -1,0 +1,109 @@
+.secao {
+  background: var(--cor-mata);
+  color: white;
+}
+
+.conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding: var(--espaco-secao) var(--margem-pagina);
+}
+
+.controles h2 + p {
+  max-width: 30rem;
+  margin-top: 1rem;
+}
+
+.controles fieldset {
+  margin-top: 2rem;
+}
+
+.controles legend {
+  padding: 0;
+  font: 700 1.3rem var(--fonte-titulo);
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  font: 500 1.0625rem/1.2 var(--fonte-titulo);
+}
+
+.opcoes label {
+  cursor: pointer;
+}
+
+/* O input continua acessível pelo teclado, só não aparece. */
+.opcoes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcaoDePlanta {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--cor-contorno);
+  border-radius: var(--raio-pequeno);
+}
+
+.opcaoDePlanta:has(:checked) {
+  border-color: var(--cor-broto);
+  background: var(--cor-broto);
+  color: var(--cor-mata-funda);
+}
+
+.opcaoDePlanta:has(:focus-visible),
+.opcaoDeCor:has(:focus-visible) .amostra {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.cores {
+  gap: 1rem clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.opcaoDeCor {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.amostra {
+  width: clamp(2.9rem, 5vw, 3.5rem);
+  aspect-ratio: 1;
+  border: 3px solid var(--cor-mata);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.35);
+}
+
+.opcaoDeCor:has(:checked) .amostra {
+  box-shadow: 0 0 0 3.5px white;
+}
+
+.pedido {
+  width: fit-content;
+  margin: 2.25rem 0 1.25rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+  background: var(--cor-papel);
+  color: var(--cor-texto);
+}
+
+@media (max-width: 760px) {
+  .conteudo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opcaoDeCor {
+    font-size: 0.9rem;
+  }
+}
