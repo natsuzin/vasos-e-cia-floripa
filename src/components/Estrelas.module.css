@@ -1,0 +1,13 @@
+.estrelas {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.estrelas svg {
+  width: 1.15rem;
+  fill: #d9dfd3;
+}
+
+.estrelas svg[data-acesa='true'] {
+  fill: #e0a11b;
+}

@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+
+# Gerados pelo build
+dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+.venv/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Publicação na Cloudflare
+.wrangler/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.vscode/*
+!.vscode/extensions.json

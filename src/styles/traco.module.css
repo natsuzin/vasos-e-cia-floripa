@@ -1,0 +1,35 @@
+/* Traço dos links do menu e do rodapé. Ele entra pela esquerda e, quando o mouse sai,
+   vai embora pela direita. */
+.traco {
+  position: relative;
+  padding-block: 0.6rem;
+  text-decoration: none;
+  transition: color 0.45s var(--curva-suave);
+}
+
+.traco::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.35rem;
+  left: 0;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--curva-suave);
+  content: '';
+}
+
+.traco[aria-current]::after,
+.traco:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (hover: hover) {
+  .traco:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}

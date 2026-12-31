@@ -1,0 +1,107 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--altura-cabecalho);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--cor-papel);
+  color: var(--cor-texto);
+  font: 400 var(--texto-corpo) / 1.6 var(--fonte-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  /* A Marcellus só tem este peso. Mais que isso, o navegador engrossa à força. */
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-size: var(--texto-titulo);
+}
+
+h3 {
+  font-size: var(--texto-subtitulo);
+}
+
+ul {
+  list-style: none;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-folha);
+  outline-offset: 4px;
+}
+
+/* Textos que surgem ao entrar na tela. Quem muda o estado é o useTextosSurgindo. */
+[data-entrada='espera'] {
+  opacity: 0;
+}
+
+[data-entrada='vista'] {
+  animation: entrar var(--duracao) var(--curva-suave) var(--atraso) backwards;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

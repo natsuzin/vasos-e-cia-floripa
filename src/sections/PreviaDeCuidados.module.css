@@ -1,0 +1,103 @@
+.secao {
+  --lateral: calc(var(--margem-pagina) + max(0rem, (100% - var(--largura-conteudo)) / 2));
+
+  display: grid;
+  /* Largura em que o título cabe em duas linhas. */
+  grid-template-columns: minmax(0, 4.3fr) minmax(0, 9fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  min-height: calc(100svh - var(--altura-cabecalho));
+  padding: 2rem var(--lateral);
+}
+
+.introducao {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.introducao h2 {
+  color: var(--cor-mata-funda);
+}
+
+.introducao p {
+  font-size: var(--texto-descricao);
+}
+
+.plantas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.plantas a {
+  display: block;
+  border-radius: var(--raio-grande);
+  text-decoration: none;
+}
+
+.foto {
+  /* Deixa lugar para o nome e a dica na mesma tela. */
+  height: clamp(17rem, 100svh - 21rem, 28rem);
+}
+
+.plantas h3 {
+  margin-top: 1rem;
+  color: var(--cor-mata-funda);
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+
+.plantas a:hover h3 {
+  color: var(--cor-folha);
+}
+
+/* Com o mouse em cima, só o quadro cresce. Se o texto crescesse junto, as letras
+   tremeriam na volta. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .foto {
+    transform-origin: 50% 100%;
+    transition: transform 0.5s var(--curva-suave);
+    will-change: transform;
+  }
+
+  .plantas a:hover .foto,
+  .plantas a:focus-visible .foto {
+    transform: scale(1.04);
+  }
+}
+
+.plantas p {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    padding-block: 3rem;
+  }
+
+  .foto {
+    height: 18rem;
+  }
+}
+
+/* No celular, as plantas passam para o lado e a próxima aparece na beirada. */
+@media (max-width: 760px) {
+  .plantas {
+    grid-template-columns: repeat(3, min(16rem, 68vw));
+    margin-inline: calc(-1 * var(--margem-pagina));
+    padding-inline: var(--margem-pagina);
+    overflow-x: auto;
+    scroll-padding-inline: var(--margem-pagina);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .plantas li {
+    scroll-snap-align: start;
+  }
+}

@@ -1,0 +1,42 @@
+/* Quem usa precisa ter `position: relative`. */
+.seta {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  padding: 0;
+  translate: 0 -50%;
+  border: 1.5px solid var(--cor-mata-funda);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.75);
+  color: var(--cor-mata-funda);
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.seta:hover {
+  background: var(--cor-mata-funda);
+  color: white;
+}
+
+.seta svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anterior {
+  left: max(var(--margem-pagina), calc((100% - var(--largura-conteudo)) / 2));
+}
+
+.proximo {
+  right: max(var(--margem-pagina), calc((100% - var(--largura-conteudo)) / 2));
+}

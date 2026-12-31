@@ -1,0 +1,84 @@
+.secao {
+  --altura-do-cartao: 24rem;
+  --lateral: calc(
+    var(--margem-pagina) + max(0rem, (100vw - var(--largura-conteudo)) / 2)
+  );
+}
+
+.palco {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.25rem;
+  padding-block: var(--espaco-secao);
+  overflow: hidden;
+}
+
+/* Presa na tela, logo abaixo do cabeçalho, enquanto a fila anda. */
+.palco[data-preso] {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  height: calc(100svh - var(--altura-cabecalho));
+  /* Compensa o cabeçalho, para o conjunto ficar no meio da tela. Em telas baixas, diminui. */
+  padding-block: 0 clamp(0rem, 100svh - 36.5rem, var(--altura-cabecalho));
+}
+
+.introducao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  padding-inline: var(--lateral);
+}
+
+.introducao h2 {
+  color: var(--cor-mata-funda);
+}
+
+.resumo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font: 500 1rem/1.3 var(--fonte-interface);
+}
+
+.google {
+  flex: none;
+  width: 2.1rem;
+}
+
+.resumo strong {
+  color: var(--cor-mata-funda);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.resumo > div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.fila {
+  display: flex;
+  gap: 1.25rem;
+  padding-inline: var(--lateral);
+  overflow-x: auto;
+  scroll-padding-inline: var(--lateral);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.palco[data-preso] .fila {
+  width: max-content;
+  overflow: visible;
+  will-change: transform;
+}
+
+.fim {
+  display: grid;
+  flex: none;
+  align-content: center;
+  padding-inline: 2.5rem;
+  scroll-snap-align: end;
+}

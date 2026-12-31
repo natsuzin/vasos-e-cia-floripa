@@ -1,0 +1,162 @@
+.abertura {
+  --direcao-do-degrade: 135deg;
+  /* Na tela larga, a aquarela se estica para aparecer inteira. */
+  --ajuste-da-aquarela: 100% 100%;
+  /* Quanto a logo grande desce sobre a abertura. */
+  --espaco-da-logo: calc(
+    var(--logo-grande) + var(--descida-da-logo) + 1.25rem - var(--altura-cabecalho)
+  );
+  /* Quanto do vaso fica escondido abaixo do retângulo. */
+  --parte-cortada: 0.3;
+  --distancia-da-direita: var(--distancia-do-vaso);
+
+  /* Andamento da cena, de 0 a 1. Quem atualiza é o usePlantaCrescendo. */
+  --cena: 0;
+
+  position: relative;
+  z-index: 2;
+  height: clamp(32rem, calc(100svh - var(--altura-cabecalho) - 5rem), 46rem);
+  margin-inline: var(--margem-pagina);
+}
+
+.retangulo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  /* Véus da cor da página: a cor surge do canto de cima, à esquerda, e cresce na
+     diagonal. O canto da direita é só um pouco mais leve. A aquarela inteira tinge o verde, que sobe de baixo. */
+  background:
+    radial-gradient(
+      ellipse 45% 60% at 100% 0,
+      color-mix(in srgb, var(--cor-papel) 45%, transparent),
+      color-mix(in srgb, var(--cor-papel) 25%, transparent) 50%,
+      transparent
+    ),
+    linear-gradient(
+      var(--cor-papel),
+      color-mix(in srgb, var(--cor-papel) 62%, transparent) 10%,
+      color-mix(in srgb, var(--cor-papel) 25%, transparent) 24%,
+      transparent 40%
+    ),
+    linear-gradient(
+      var(--direcao-do-degrade),
+      var(--cor-papel) 20%,
+      color-mix(in srgb, var(--cor-papel) 82%, transparent) 34%,
+      color-mix(in srgb, var(--cor-papel) 42%, transparent) 48%,
+      transparent 64%
+    ),
+    url('/images/textures/aquarela.webp') center / var(--ajuste-da-aquarela),
+    linear-gradient(
+      transparent 45%,
+      color-mix(in srgb, var(--cor-broto) 45%, transparent) 75%,
+      color-mix(in srgb, var(--cor-broto) 85%, transparent)
+    ),
+    linear-gradient(
+      var(--direcao-do-degrade),
+      var(--cor-papel) 40%,
+      var(--cor-broto) 110%
+    );
+  background-blend-mode: normal, normal, normal, multiply, normal, normal;
+}
+
+.palco {
+  position: absolute;
+  right: var(--distancia-da-direita);
+  bottom: calc(var(--tamanho-do-vaso) * var(--parte-cortada) * -1);
+  width: var(--tamanho-do-vaso);
+  max-width: none;
+  aspect-ratio: 1;
+  transform-origin: 75% 50%;
+  /* A câmera começa perto da terra e se afasta girando, até parar. */
+  --falta: calc((1 - var(--cena)) * (1 - var(--cena)) * (1 - var(--cena)));
+  transform: scale(calc(1 + 0.22 * var(--falta))) rotate(calc(-22deg * var(--falta)));
+}
+
+.vaso {
+  filter: drop-shadow(14px 22px 22px rgb(6 64 31 / 0.35));
+}
+
+.folhas {
+  pointer-events: none;
+}
+
+/* O canvas passa da foto do vaso para as folhas terem espaço. */
+.planta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% * var(--alcance));
+  max-width: none;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+/* A cena começa na sombra, em volta do vaso, e a luz chega com a planta. */
+.penumbra {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle calc(var(--tamanho-do-vaso) * 0.72) at
+      calc(100% - var(--distancia-da-direita) - var(--tamanho-do-vaso) * 0.5)
+      calc(100% - var(--tamanho-do-vaso) * (0.5 - var(--parte-cortada))),
+    rgb(3 26 13 / 0.75) 30%,
+    rgb(3 26 13 / 0.35) 62%,
+    transparent
+  );
+  mask-image: linear-gradient(transparent, black 45%);
+  opacity: calc(1 - var(--cena) * 2.2);
+}
+
+.chamada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: var(--coluna-da-abertura);
+  height: 100%;
+  padding-block: var(--espaco-da-logo) 1rem;
+  text-align: center;
+}
+
+.chamada h1 {
+  /* Mais perto do texto de baixo do que o botão. */
+  margin-bottom: -0.6rem;
+  color: var(--cor-mata-funda);
+  font-size: calc(0.99 * var(--tamanho-da-frase));
+  line-height: 1.15;
+}
+
+.chamada p {
+  /* Acompanha a frase de cima: duas linhas com a mesma largura dela. */
+  max-width: min(100%, max(29rem, 11.6 * var(--tamanho-da-frase)));
+  font-size: max(1.0625rem, 0.415 * var(--tamanho-da-frase));
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .abertura {
+    --direcao-do-degrade: 150deg;
+    --ajuste-da-aquarela: cover;
+    --parte-cortada: 0.34;
+    --distancia-da-direita: calc(50% - var(--tamanho-do-vaso) / 2);
+
+    height: calc(22rem + var(--espaco-da-logo) + var(--tamanho-do-vaso) * 0.62);
+  }
+
+  .chamada {
+    justify-content: flex-start;
+    gap: 1rem;
+    width: auto;
+    height: auto;
+    padding: var(--espaco-da-logo) 1.25rem 0;
+  }
+
+  .chamada p {
+    max-width: 27rem;
+    font-size: 1.125rem;
+  }
+}

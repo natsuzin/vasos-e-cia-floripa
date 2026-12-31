@@ -1,0 +1,51 @@
+.desenho {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1310 / 760;
+}
+
+/* Sombra no chão, como a dos vasos. */
+.desenho::before {
+  position: absolute;
+  bottom: -2.5%;
+  left: 1%;
+  width: 99%;
+  height: 11%;
+  background: radial-gradient(
+    closest-side,
+    rgb(6 64 31 / 0.42),
+    rgb(6 64 31 / 0.2) 55%,
+    transparent
+  );
+  content: '';
+}
+
+/* O pé dos vasos fica escondido atrás da lateral da caçamba. */
+.planta {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+  /* Inclina a partir do pé do vaso. */
+  transform-origin: 50% 100%;
+}
+
+.carroceria {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pretos menos duros, para combinar com a aquarela. */
+.carroceria,
+.roda {
+  filter: contrast(0.88) brightness(1.07);
+}
+
+.roda {
+  position: absolute;
+  top: 86.45%;
+  width: 14.05%;
+  margin: -7.025% 0 0 -7.025%;
+}

@@ -1,0 +1,127 @@
+/* Ocupa a altura da tela desde o topo da página, por isso não sai do lugar. */
+.indice {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  display: grid;
+  align-self: start;
+  align-content: center;
+  height: calc(100svh - var(--altura-cabecalho));
+  color: color-mix(in srgb, var(--cor-texto-suave) 84%, var(--cor-papel));
+  font: 500 1.0625rem/1.2 var(--fonte-interface);
+}
+
+.trilha {
+  position: relative;
+}
+
+.linha,
+.percorrida {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--largura-da-linha);
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--cor-contorno);
+  stroke-linecap: round;
+  stroke-width: 2px;
+  /* As pontas somem aos poucos. */
+  -webkit-mask-image: linear-gradient(transparent, black 9% 91%, transparent);
+  mask-image: linear-gradient(transparent, black 9% 91%, transparent);
+}
+
+.percorrida {
+  stroke: var(--cor-mata);
+  clip-path: inset(0 0 calc(100% - 100% * var(--andamento)) 0);
+}
+
+.ponto {
+  position: absolute;
+  top: calc(100% * var(--andamento));
+  left: var(--lado-do-ponto);
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: -0.4rem 0 0 -0.4rem;
+  border-radius: 50%;
+  background: var(--cor-mata);
+  box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--cor-contorno) 45%, transparent);
+}
+
+.indice a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  /* Todos os nomes cabem na tela, mesmo nas mais baixas. */
+  height: clamp(1.75rem, (100svh - var(--altura-cabecalho) - 3rem) / 12, 3.25rem);
+  margin-left: calc(var(--lado) + 1.1rem);
+  text-decoration: none;
+  white-space: nowrap;
+  /* Só a cor muda: com outro tamanho ou peso, os nomes sairiam do lugar. */
+  transition: color 0.4s var(--curva-suave);
+}
+
+.indice a[aria-current] {
+  color: var(--cor-mata-funda);
+}
+
+@media (hover: hover) {
+  .indice a:hover {
+    color: var(--cor-mata);
+  }
+}
+
+@media (max-width: 960px) {
+  .indice {
+    z-index: 5;
+    display: block;
+    height: auto;
+    margin-inline: calc(-1 * var(--margem-pagina));
+    background: color-mix(in srgb, var(--cor-papel) 88%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .linha,
+  .percorrida,
+  .ponto {
+    display: none;
+  }
+
+  .indice ul {
+    position: relative;
+    display: flex;
+    gap: 1.6rem;
+    padding-inline: var(--margem-pagina);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .indice li {
+    flex: none;
+  }
+
+  .indice a {
+    position: relative;
+    height: 3.25rem;
+    margin-left: 0;
+  }
+
+  .indice a::after {
+    position: absolute;
+    bottom: 0.4rem;
+    left: calc(50% - 0.2rem);
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--cor-mata);
+    transform: scale(0);
+    transition: transform 0.5s var(--curva-suave);
+    content: '';
+  }
+
+  .indice a[aria-current]::after {
+    transform: scale(1);
+  }
+}

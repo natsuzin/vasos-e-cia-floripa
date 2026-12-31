@@ -1,0 +1,28 @@
+/* A foto preenche a largura do painel e só as cabeças passam do topo. */
+.retrato {
+  position: relative;
+  clip-path: inset(-20% 0 0 0 round 0 0 var(--raio-grande) var(--raio-grande));
+}
+
+.retrato::before {
+  content: '';
+  position: absolute;
+  inset: 24% 0 0;
+  border-radius: var(--raio-grande);
+  background: var(--cor-broto);
+}
+
+/* Sombras chapadas nas cores do panfleto, no contorno da foto. */
+.retrato img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(-14px -8px 0 var(--cor-folha))
+    drop-shadow(-14px -8px 0 var(--cor-contorno));
+}
+
+@media (max-width: 760px) {
+  .retrato {
+    max-width: 24rem;
+  }
+}

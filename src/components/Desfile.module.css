@@ -1,0 +1,124 @@
+.introducao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  width: min(100%, var(--largura-conteudo));
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4.5svh, 3rem) var(--margem-pagina) 0;
+}
+
+.introducao h2,
+.texto h3 {
+  color: var(--cor-mata-funda);
+}
+
+.introducao p {
+  grid-column: 1 / -1;
+  margin-top: 0.75rem;
+  font-size: var(--texto-descricao);
+}
+
+.acao {
+  grid-area: 1 / 2;
+  align-self: center;
+}
+
+/* Ocupa a tela inteira abaixo do cabeçalho. O palco fica com o espaço que sobra.
+   `--fundo` é a cor do item do centro. Muda junto com o desfile. */
+.painel {
+  --fundo: var(--cor-papel);
+
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--altura-cabecalho));
+  min-height: 34rem;
+  max-height: 62rem;
+  padding-bottom: clamp(0.25rem, 1.5svh, 1.25rem);
+  overflow: hidden;
+  background: var(--fundo);
+}
+
+.trocaDeFundo {
+  transition: background-color 0.9s;
+}
+
+.palco {
+  position: relative;
+  flex: 1;
+  min-height: 13rem;
+}
+
+.detalhes {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.texto {
+  animation: trocar 0.6s var(--curva-suave);
+}
+
+.texto p {
+  max-width: 50rem;
+  margin-top: 0.25rem;
+}
+
+@keyframes trocar {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.opcoes {
+  display: flex;
+  justify-content: center;
+}
+
+.opcoes button {
+  display: grid;
+  place-items: center;
+  width: min(2rem, 6.4vw);
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.opcoes button::before {
+  content: '';
+  width: 0.6rem;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--cor-mata-funda);
+  border-radius: 50%;
+}
+
+.opcoes button[aria-current='true']::before {
+  background: var(--cor-mata-funda);
+}
+
+/* Reserva o espaço do maior texto, para a página não pular na troca. */
+@media (max-width: 760px) {
+  .texto {
+    min-height: 6.25rem;
+  }
+
+  .acao {
+    grid-area: 3 / 1;
+    margin-top: 1rem;
+  }
+
+  /* Cresce o tanto do botão, para o que passa para o lado não encolher. */
+  .comAcao {
+    height: calc(100svh - var(--altura-cabecalho) + 4.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .texto {
+    animation: none;
+  }
+}

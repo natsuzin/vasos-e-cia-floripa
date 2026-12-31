@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Tira o contorno das fotos das plantas da caçamba. Veja o README, em "Entrega". -->
+<meta charset="utf-8" />
+<script>
+  const PLANTAS = ['cheflera', 'dracena', 'iuca', 'lirio-da-paz', 'espada-de-sao-jorge'];
+  /** Contorno das fotos em `public/images/plants`, feito por `tools/efeito_tinta.py`. */
+  const CONTORNO_DA_FOTO = [143, 208, 145];
+  /** Diferença de cor até onde o ponto é todo contorno, e a partir da qual é só planta. */
+  const DIFERENCA = { contorno: 28, planta: 95 };
+  /** Quanto o verde passa das outras cores. Nos vasos brancos e cinza, quase nada. */
+  const VERDE = { contorno: 56, planta: 10 };
+  /** Altura da imagem, o dobro da que aparece no site. */
+  const ALTURA = 480;
+
+  const criarTela = (largura, altura) => {
+    const tela = document.createElement('canvas');
+    tela.width = largura;
+    tela.height = altura;
+    return tela;
+  };
+
+  const limitar = (valor) => Math.min(1, Math.max(0, valor));
+
+  /** Deixa transparente o contorno, que também preenche os vãos entre as folhas. */
+  function tirarContorno(pontos) {
+    for (let i = 0; i < pontos.length; i += 4) {
+      const distancia = Math.hypot(
+        ...CONTORNO_DA_FOTO.map((valor, canal) => pontos[i + canal] - valor),
+      );
+      const verde = pontos[i + 1] - (pontos[i] + pontos[i + 2]) / 2;
+      const parte = Math.min(
+        limitar((DIFERENCA.planta - distancia) / (DIFERENCA.planta - DIFERENCA.contorno)),
+        limitar((verde - VERDE.planta) / (VERDE.contorno - VERDE.planta)),
+      );
+      pontos[i + 3] *= 1 - parte;
+      if (parte === 0 || parte > 0.95) continue;
+      // Na beirada, as duas cores estão misturadas. Fica só a da planta.
+      for (let canal = 0; canal < 3; canal++) {
+        const antigo = CONTORNO_DA_FOTO[canal] * parte;
+        pontos[i + canal] = (pontos[i + canal] - antigo) / (1 - parte);
+      }
+    }
+  }
+
+  async function preparar(planta) {
+    const foto = new Image();
+    foto.src = `../../public/images/plants/${planta}.webp`;
+    await foto.decode();
+    const inteira = criarTela(foto.width, foto.height);
+    const pincel = inteira.getContext('2d');
+    pincel.drawImage(foto, 0, 0);
+    const dados = pincel.getImageData(0, 0, foto.width, foto.height);
+    tirarContorno(dados.data);
+    pincel.putImageData(dados, 0, 0);
+
+    const tela = criarTela(Math.round((foto.width / foto.height) * ALTURA), ALTURA);
+    const reducao = tela.getContext('2d');
+    reducao.imageSmoothingQuality = 'high';
+    reducao.drawImage(inteira, 0, 0, tela.width, tela.height);
+    const link = document.createElement('a');
+    link.href = tela.toDataURL('image/webp', 0.88);
+    link.download = `${planta}.webp`;
+    link.textContent = `Baixar ${planta}.webp `;
+    document.body.append(link);
+  }
+
+  addEventListener('load', async () => {
+    for (const planta of PLANTAS) await preparar(planta);
+    document.body.dataset.pronto = '';
+  });
+</script>

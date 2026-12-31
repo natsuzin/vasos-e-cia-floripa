@@ -1,0 +1,36 @@
+.quadro {
+  --inicio-da-aquarela: 2%;
+  --veu-no-meio: 0.3;
+  --veu-embaixo: 0.12;
+
+  composes: aquarela from '../styles/aquarela.module.css';
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+}
+
+.quadro canvas {
+  align-self: start;
+  width: 100%;
+  /* Passa um pouco do quadro, para o vaso ficar mais perto da borda de baixo. */
+  height: 107.5%;
+  min-height: 0;
+  /* O pé do vaso: ao ampliar, ele continua apoiado no mesmo lugar. */
+  transform-origin: 50% 87%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.quadro canvas[data-pronta] {
+  opacity: 1;
+}
+
+.quadro img {
+  width: 100%;
+  height: 100%;
+  padding: 2rem 1.5rem 1.5rem;
+  min-height: 0;
+  object-fit: contain;
+  object-position: bottom;
+}

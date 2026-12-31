@@ -1,0 +1,51 @@
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  /* O branco vai de ponta a ponta; o conteúdo segue a largura das outras seções. */
+  padding: var(--espaco-secao)
+    calc(var(--margem-pagina) + max(0rem, (100% - var(--largura-conteudo)) / 2));
+  background: white;
+}
+
+.texto {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.texto h2 {
+  color: var(--cor-mata-funda);
+}
+
+.destaque {
+  font-size: var(--texto-descricao);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* Uma linha para cada um, com uma folha na frente. */
+.papeis {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.papeis li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.papeis img {
+  flex: none;
+  width: auto;
+  height: 2rem;
+  rotate: 25deg;
+}
+
+@media (max-width: 760px) {
+  .secao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

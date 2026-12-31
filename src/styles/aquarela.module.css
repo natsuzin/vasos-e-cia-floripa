@@ -1,0 +1,16 @@
+/*
+ * A aquarela da abertura, embaixo de um véu branco que some aos poucos. Quem usa pode
+ * mudar onde o véu começa a abrir e quanto ele cobre no meio e embaixo.
+ */
+.aquarela {
+  background:
+    linear-gradient(
+      white var(--inicio-da-aquarela, 28%),
+      rgb(255 255 255 / var(--veu-no-meio, 0.7)) 48%,
+      rgb(255 255 255 / var(--veu-embaixo, 0.42)) 72%,
+      rgb(255 255 255 / calc(var(--veu-embaixo, 0.42) - 0.08))
+    ),
+    url('/images/textures/aquarela.webp') 25% 100% / 44rem,
+    linear-gradient(100deg, white, var(--cor-broto) 120%);
+  background-blend-mode: normal, multiply, normal;
+}

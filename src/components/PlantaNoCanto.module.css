@@ -1,0 +1,39 @@
+.canto {
+  position: absolute;
+  /* Cobre também a borda do botão. */
+  inset: -1px;
+  pointer-events: none;
+}
+
+/* Cada planta abre girando para um lado e recebe a sua luz em fundo escuro. */
+.costela {
+  --giro-inicial: 40deg;
+  --luz: var(--luz-da-costela, 1);
+}
+
+.buganvilia {
+  --giro-inicial: -45deg;
+  --luz: var(--luz-da-buganvilia, 1);
+}
+
+.peca {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  transform: rotate(calc(var(--giro) + var(--giro-inicial))) scale(0);
+  filter: brightness(var(--luz)) drop-shadow(0 2px 2px rgb(3 26 13 / 0.35));
+  transition: transform 0.25s ease-in calc(var(--volta) * 0.015s);
+}
+
+:focus-visible > .canto .peca {
+  transform: rotate(var(--giro));
+  transition: transform 0.55s var(--curva-de-mola) calc(var(--ordem) * 0.04s);
+}
+
+/* Só com mouse: no toque, a planta ficaria aberta depois do clique. */
+@media (hover: hover) {
+  :hover > .canto .peca {
+    transform: rotate(var(--giro));
+    transition: transform 0.55s var(--curva-de-mola) calc(var(--ordem) * 0.04s);
+  }
+}

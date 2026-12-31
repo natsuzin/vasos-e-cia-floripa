@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <title>Peles das folhas</title>
+  <!--
+    Gera `public/images/textures/peles.webp`: folhas tiradas das fotos e endireitadas, uma
+    por coluna, com a ponta em cima. A ordem é a mesma de `src/plants3d/peles.ts`. Rode
+    `python3 -m http.server` na raiz do projeto, abra localhost:8000/tools/skins/exportar.html
+    e salve a imagem que aparece.
+  -->
+  <img id="resultado" alt="" />
+  <script type="module">
+    const FOTOS = '../cutouts/';
+    const FLORES = '../../public/images/bougainvillea/';
+    const LARGURA = 128;
+    const ALTURA = 512;
+
+    /**
+     * `bordas` acompanha a folha da base até a ponta, em pixels da foto:
+     * esquerda (x, y) e direita (x, y). `realce` clareia a foto escura demais: quanto
+     * multiplicar de vermelho, verde e azul.
+     */
+    const FOLHAS = [
+      // Lírio-da-paz
+      {
+        foto: 'grupo-frente',
+        bordas: [
+          [1802, 893, 1842, 893],
+          [1778, 868, 1840, 850],
+          [1750, 822, 1800, 790],
+          [1692, 782, 1750, 742],
+          [1640, 745, 1690, 702],
+          [1592, 718, 1642, 678],
+          [1572, 670, 1622, 655],
+        ],
+      },
+      {
+        foto: 'grupo-frente',
+        bordas: [
+          [1893, 925, 1960, 950],
+          [1902, 875, 2040, 905],
+          [1950, 825, 2085, 872],
+          [2002, 798, 2122, 840],
+          [2062, 768, 2125, 798],
+          [2080, 735, 2150, 768],
+          [2110, 712, 2190, 722],
+        ],
+      },
+      {
+        foto: 'lirio-da-paz',
+        bordas: [
+          [388, 588, 438, 603],
+          [420, 545, 462, 572],
+          [470, 498, 498, 536],
+          [520, 466, 545, 498],
+          [570, 452, 585, 470],
+        ],
+      },
+      {
+        foto: 'lirio-da-paz',
+        bordas: [
+          [240, 556, 260, 546],
+          [214, 500, 240, 486],
+          [178, 452, 204, 440],
+          [130, 420, 160, 404],
+          [105, 395, 120, 377],
+          [60, 383, 66, 364],
+        ],
+      },
+      // Dracena
+      {
+        foto: 'dracena',
+        realce: [1.7, 1.42, 0.9],
+        bordas: [
+          [438, 440, 570, 440],
+          [434, 490, 575, 490],
+          [442, 550, 571, 550],
+          [457, 595, 567, 605],
+          [478, 645, 548, 645],
+          [500, 672, 525, 672],
+        ],
+      },
+      {
+        foto: 'dracena',
+        realce: [1.7, 1.42, 0.9],
+        bordas: [
+          [382, 600, 455, 600],
+          [381, 640, 476, 640],
+          [384, 690, 473, 690],
+          [394, 735, 464, 735],
+          [410, 768, 440, 768],
+        ],
+      },
+      {
+        foto: 'dracena',
+        realce: [1.7, 1.42, 0.9],
+        bordas: [
+          [556, 860, 640, 850],
+          [553, 820, 664, 800],
+          [549, 780, 668, 765],
+          [548, 745, 655, 738],
+        ],
+      },
+      // Cheflera
+      {
+        foto: 'cheflera',
+        bordas: [
+          [177, 290, 183, 288],
+          [175, 305, 190, 300],
+          [174, 320, 191, 313],
+          [177, 330, 184, 328],
+        ],
+      },
+      {
+        foto: 'cheflera',
+        bordas: [
+          [183, 272, 184, 276],
+          [196, 254, 203, 270],
+          [208, 248, 217, 260],
+          [218, 247, 221, 252],
+        ],
+      },
+      {
+        foto: 'cheflera',
+        bordas: [
+          [118, 276, 126, 276],
+          [114, 295, 132, 292],
+          [114, 308, 132, 306],
+          [118, 320, 128, 320],
+        ],
+      },
+      {
+        foto: 'cheflera',
+        bordas: [
+          [127, 279, 133, 274],
+          [133, 295, 143, 286],
+          [140, 305, 147, 300],
+        ],
+      },
+      // Palmeira-ráfia
+      {
+        foto: 'palmeira-rafia',
+        bordas: [
+          [264, 148, 276, 148],
+          [267, 110, 281, 110],
+          [272, 70, 285, 70],
+          [276, 24, 288, 24],
+        ],
+      },
+      {
+        foto: 'palmeira-rafia',
+        bordas: [
+          [118, 150, 131, 150],
+          [105, 112, 116, 112],
+          [94, 80, 101, 80],
+          [87, 62, 91, 62],
+        ],
+      },
+      // Buganvília: folha colorida e folha verde
+      {
+        foto: 'flor-2',
+        pasta: FLORES,
+        tipo: 'webp',
+        bordas: [
+          [86, 120, 214, 120],
+          [92, 80, 208, 80],
+          [108, 45, 189, 45],
+          [132, 15, 163, 15],
+          [146, 3, 150, 3],
+        ],
+      },
+      {
+        foto: 'folha',
+        pasta: FLORES,
+        tipo: 'webp',
+        bordas: [
+          [42, 192, 66, 192],
+          [8, 150, 110, 150],
+          [4, 110, 115, 110],
+          [18, 62, 98, 62],
+          [42, 20, 66, 20],
+          [51, 5, 55, 5],
+        ],
+      },
+    ];
+
+    const abertas = new Map();
+    async function abrir({ foto, pasta = FOTOS, tipo = 'png' }) {
+      if (!abertas.has(foto)) {
+        const imagem = new Image();
+        imagem.src = `${pasta}${foto}.${tipo}`;
+        await imagem.decode();
+        const tela = new OffscreenCanvas(imagem.naturalWidth, imagem.naturalHeight);
+        const pincel = tela.getContext('2d');
+        pincel.drawImage(imagem, 0, 0);
+        abertas.set(foto, pincel.getImageData(0, 0, tela.width, tela.height));
+      }
+      return abertas.get(foto);
+    }
+
+    /** Cor entre quatro pixels, sem deixar o fundo transparente escurecer a borda. */
+    function ler({ data, width, height }, x, y) {
+      const soma = [0, 0, 0, 0];
+      const x0 = Math.floor(x);
+      const y0 = Math.floor(y);
+      for (const [dx, dy] of [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+        [1, 1],
+      ]) {
+        const px = Math.min(Math.max(x0 + dx, 0), width - 1);
+        const py = Math.min(Math.max(y0 + dy, 0), height - 1);
+        const i = (py * width + px) * 4;
+        const peso =
+          (dx ? x - x0 : 1 - x + x0) * (dy ? y - y0 : 1 - y + y0) * (data[i + 3] / 255);
+        for (let c = 0; c < 3; c++) soma[c] += data[i + c] * peso;
+        soma[3] += peso;
+      }
+      return soma[3] ? [...soma.slice(0, 3).map((c) => c / soma[3]), soma[3]] : soma;
+    }
+
+    /** Segue a folha torta da foto e devolve o ponto que fica em (u, v), de 0 a 1. */
+    function seguir(bordas, u, v) {
+      const meios = bordas.map(([a, b, c, d]) => [(a + c) / 2, (b + d) / 2]);
+      const passos = meios.map((p, i) =>
+        i ? Math.hypot(p[0] - meios[i - 1][0], p[1] - meios[i - 1][1]) : 0,
+      );
+      let falta = v * passos.reduce((a, b) => a + b);
+      let i = 1;
+      while (i < passos.length - 1 && falta > passos[i]) falta -= passos[i++];
+      const t = Math.min(falta / passos[i], 1);
+      const [ax, ay, bx, by] = bordas[i].map(
+        (n, k) => bordas[i - 1][k] * (1 - t) + n * t,
+      );
+      return [ax + (bx - ax) * u, ay + (by - ay) * u];
+    }
+
+    /**
+     * Tira a luz da foto: manchas largas de claro e escuro perdem força, e os detalhes
+     * miúdos ficam. Sem isso, a sombra da foto brigaria com a da cena.
+     */
+    function tirarLuz(pontos) {
+      const [CX, CY] = [4, 8];
+      const grade = Array.from({ length: CX * CY }, () => [0, 1e-3]);
+      const luz = (i) => 0.3 * pontos[i] + 0.6 * pontos[i + 1] + 0.1 * pontos[i + 2];
+      let total = [0, 1e-3];
+      for (let i = 0; i < pontos.length; i += 4) {
+        const x = (i / 4) % LARGURA;
+        const y = Math.floor(i / 4 / LARGURA);
+        const casa =
+          grade[Math.floor((y / ALTURA) * CY) * CX + Math.floor((x / LARGURA) * CX)];
+        for (const s of [casa, total]) {
+          s[0] += luz(i) * pontos[i + 3];
+          s[1] += pontos[i + 3];
+        }
+      }
+      const geral = total[0] / total[1];
+      const media = (cx, cy) => {
+        const [soma, peso] =
+          grade[
+            Math.min(Math.max(cy, 0), CY - 1) * CX + Math.min(Math.max(cx, 0), CX - 1)
+          ];
+        return peso > 1 ? soma / peso : geral;
+      };
+      for (let i = 0; i < pontos.length; i += 4) {
+        const gx = (((i / 4) % LARGURA) / LARGURA) * CX - 0.5;
+        const gy = (Math.floor(i / 4 / LARGURA) / ALTURA) * CY - 0.5;
+        const [x0, y0] = [Math.floor(gx), Math.floor(gy)];
+        const [tx, ty] = [gx - x0, gy - y0];
+        const local =
+          (media(x0, y0) * (1 - tx) + media(x0 + 1, y0) * tx) * (1 - ty) +
+          (media(x0, y0 + 1) * (1 - tx) + media(x0 + 1, y0 + 1) * tx) * ty;
+        const ganho = (geral / Math.max(local, 8)) ** 0.6;
+        for (let c = 0; c < 3; c++) pontos[i + c] = Math.min(255, pontos[i + c] * ganho);
+      }
+    }
+
+    const tela = document.createElement('canvas');
+    tela.width = LARGURA * FOLHAS.length;
+    tela.height = ALTURA;
+    const pincel = tela.getContext('2d');
+    for (const [coluna, folha] of FOLHAS.entries()) {
+      const { bordas, realce } = folha;
+      const foto = await abrir(folha);
+      const celula = new ImageData(LARGURA, ALTURA);
+      for (let y = 0; y < ALTURA; y++) {
+        const v = 1 - (y + 0.5) / ALTURA;
+        for (let x = 0; x < LARGURA; x++) {
+          const u = (x + 0.5) / LARGURA;
+          const [px, py] = seguir(bordas, u, v);
+          const [r, g, b, a] = ler(foto, px, py);
+          celula.data.set([r, g, b, a && 255], (y * LARGURA + x) * 4);
+        }
+      }
+      tirarLuz(celula.data);
+      if (realce) {
+        for (let i = 0; i < celula.data.length; i++) {
+          if (i % 4 < 3) celula.data[i] *= realce[i % 4];
+        }
+      }
+      pincel.putImageData(celula, coluna * LARGURA, 0);
+    }
+    document.querySelector('#resultado').src = tela.toDataURL('image/webp', 0.88);
+  </script>
+</html>

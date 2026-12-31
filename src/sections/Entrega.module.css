@@ -1,0 +1,196 @@
+.secao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--altura-cabecalho));
+  padding-block: 3rem;
+  isolation: isolate;
+}
+
+/* A aquarela da abertura sobre o verde. Em cima, nasce do branco;
+   embaixo, some na cor da página. Como na abertura, a tinta cresce na
+   diagonal: o lado do texto fica limpo. */
+.secao::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      white,
+      color-mix(in srgb, white 90%, transparent) 8%,
+      color-mix(in srgb, white 66%, transparent) 18%,
+      color-mix(in srgb, white 38%, transparent) 29%,
+      color-mix(in srgb, white 16%, transparent) 41%,
+      color-mix(in srgb, white 4%, transparent) 53%,
+      transparent 63%
+    ),
+    linear-gradient(
+      transparent 70%,
+      color-mix(in srgb, var(--cor-papel) 18%, transparent) 78%,
+      color-mix(in srgb, var(--cor-papel) 55%, transparent) 87%,
+      color-mix(in srgb, var(--cor-papel) 88%, transparent) 95%,
+      var(--cor-papel)
+    ),
+    linear-gradient(
+      120deg,
+      var(--cor-papel) 12%,
+      color-mix(in srgb, var(--cor-papel) 86%, transparent) 32%,
+      color-mix(in srgb, var(--cor-papel) 58%, transparent) 55%,
+      color-mix(in srgb, var(--cor-papel) 26%, transparent) 85%
+    ),
+    url('/images/textures/aquarela.webp') 50% 12% / cover,
+    linear-gradient(120deg, var(--cor-papel) 30%, var(--cor-broto) 115%);
+  background-blend-mode: normal, normal, normal, multiply, normal;
+  /* O verde para 2px antes da borda; sem isso, aparece uma linha fina no encontro das seções. */
+  border-block: 2px solid transparent;
+  background-origin: border-box;
+  background-clip: border-box, border-box, border-box, padding-box, padding-box;
+  content: '';
+  pointer-events: none;
+}
+
+/* A mesma tinta no canto de baixo, à esquerda. Girada meia volta, a mancha mais forte
+   cai no canto; por isso, na máscara, a direita e o topo são a esquerda e a base. */
+.secao::after {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: -2px;
+  width: max(56%, 18rem);
+  height: 78%;
+  background:
+    url('/images/textures/aquarela.webp') 100% 0 / cover,
+    var(--cor-broto);
+  /* A tinta para 2px antes da borda, senão a máscara deixa uma linha fina ali.
+     Na esquerda, essa folga fica fora da tela. */
+  padding: 2px;
+  background-clip: content-box;
+  background-blend-mode: multiply;
+  content: '';
+  mask-image:
+    radial-gradient(
+      ellipse 95% 74% at 100% 22%,
+      rgb(0 0 0 / 0.5),
+      rgb(0 0 0 / 0.35) 35%,
+      rgb(0 0 0 / 0.12) 68%,
+      transparent
+    ),
+    linear-gradient(
+      transparent 6%,
+      rgb(0 0 0 / 0.14) 18%,
+      rgb(0 0 0 / 0.45) 36%,
+      black 60%
+    );
+  mask-composite: intersect;
+  pointer-events: none;
+  rotate: 180deg;
+}
+
+.introducao,
+.cidades,
+.outrasCidades {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+}
+
+.introducao,
+.cidades,
+.outrasCidades {
+  padding-inline: var(--margem-pagina);
+}
+
+.introducao h2 {
+  color: var(--cor-mata-funda);
+}
+
+.introducao p {
+  font-size: var(--texto-descricao);
+  margin-top: 1rem;
+}
+
+.estrada,
+.linha {
+  width: calc(100% - 2 * var(--margem-pagina));
+  max-width: calc(var(--largura-conteudo) - 2 * var(--margem-pagina));
+  margin-inline: auto;
+}
+
+.estrada {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.linha {
+  position: relative;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(0 95 44 / 0.2);
+}
+
+/* Trecho por onde a caminhonete já passou. */
+.percorrida {
+  height: 100%;
+  background: var(--cor-folha);
+  transform-origin: 0 50%;
+}
+
+/* As rodas encostam na linha das cidades. */
+.caminhonete {
+  width: max-content;
+  /* O limite em `svh` deixa as plantas abaixo do menu até o fim do passeio. */
+  --altura: clamp(9.5rem, min(26vw, 34svh), 21rem);
+
+  height: var(--altura);
+  /* A folga da imagem embaixo dos pneus: 13 dos 760 de altura. */
+  margin-bottom: calc(var(--altura) * -13 / 760);
+  will-change: transform;
+}
+
+.cidades {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  font: 700 clamp(0.95rem, 2.2vw, 1.6rem) / 1.2 var(--fonte-interface);
+}
+
+.cidades li {
+  position: relative;
+  padding-top: 1.4rem;
+  color: var(--cor-texto-suave);
+  text-align: center;
+  transition: color 0.4s;
+}
+
+/* Parada de cada cidade na estrada. */
+.cidades li::before {
+  position: absolute;
+  top: -9.5px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--cor-contorno);
+  border-radius: 50%;
+  background: var(--cor-papel);
+  content: '';
+  translate: -50% 0;
+  transition: border-color 0.4s;
+}
+
+.cidades .alcancada {
+  color: var(--cor-mata-funda);
+}
+
+.cidades .alcancada::before {
+  border-color: var(--cor-folha);
+}
+
+.outrasCidades {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.outrasCidades strong {
+  color: var(--cor-mata-funda);
+}

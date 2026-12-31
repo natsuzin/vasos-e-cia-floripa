@@ -3,8 +3,8 @@
 Uso:
     python tools/efeito_tinta.py
 
-Lê os PNGs sem fundo de `tools/recortes` e grava os WebPs em
-`public/imagens/plantas`. Para incluir uma planta, basta colocar o recorte
+Lê os PNGs sem fundo de `tools/cutouts` e grava os WebPs em
+`public/images/plants`. Para incluir uma planta, basta colocar o recorte
 na pasta e rodar o comando de novo.
 """
 
@@ -15,8 +15,8 @@ import numpy as np
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
-PASTA_RECORTES = RAIZ / "tools" / "recortes"
-PASTA_SAIDA = RAIZ / "public" / "imagens" / "plantas"
+PASTA_RECORTES = RAIZ / "tools" / "cutouts"
+PASTA_SAIDA = RAIZ / "public" / "images" / "plants"
 
 ALTURA_PADRAO = 900
 QUALIDADE_WEBP = 84

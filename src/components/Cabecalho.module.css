@@ -1,0 +1,96 @@
+.cabecalho {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--altura-cabecalho);
+  padding-inline: var(--margem-pagina);
+  /* Vidro fosco: o que passa por baixo aparece desfocado. */
+  background: color-mix(in srgb, var(--cor-papel) 68%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  color: var(--cor-mata-funda);
+  font-family: var(--fonte-interface);
+}
+
+/* Reserva o lugar da logo pequena. A grande passa dele até a página rolar. */
+.marca {
+  position: relative;
+  flex: none;
+  height: calc(var(--altura-cabecalho) - 0.75rem);
+  aspect-ratio: 640 / 478;
+}
+
+.logo {
+  position: absolute;
+  top: var(--descida-da-logo);
+  left: var(--recuo-da-logo);
+  height: var(--logo-grande);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.logoPequena {
+  width: auto;
+  height: 100%;
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.botaoDoMenu {
+  display: none;
+  min-height: 2.5rem;
+  padding: 0 0.35rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu {
+  display: flex;
+  gap: clamp(1rem, 1.9vw, 2rem);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.menu a {
+  justify-self: start;
+}
+
+@media (hover: hover) {
+  .menu a:hover {
+    color: var(--cor-mata);
+  }
+}
+
+/* Sem largura para todos os itens, eles vão para um painel abaixo do cabeçalho. */
+@media (max-width: 1180px) {
+  .botaoDoMenu {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    gap: 0;
+    padding: 0.5rem var(--margem-pagina) 1.25rem;
+    background: var(--cor-papel);
+    box-shadow: 0 1.5rem 2rem -1rem rgb(3 26 13 / 0.25);
+    font-size: 1.2rem;
+  }
+
+  .aberto {
+    display: grid;
+  }
+}

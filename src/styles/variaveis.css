@@ -1,0 +1,57 @@
+/* Cores tiradas do panfleto. Mude aqui para mudar no site inteiro. */
+:root {
+  --cor-mata: #005f2c;
+  --cor-mata-funda: #06401f;
+  --cor-folha: #00843d;
+  --cor-broto: #bfe8bb;
+  --cor-contorno: #8fd091;
+  --cor-neblina: #cdd6d8;
+  --cor-papel: #f1f5ec;
+  --cor-texto: #14321f;
+  --cor-texto-suave: #3f5b49;
+
+  /* Parecida com as letras da logo. */
+  --fonte-titulo: 'Marcellus', Georgia, serif;
+  /* Menu, botões e rótulos pequenos. */
+  --fonte-interface: 'Gabarito Variable', system-ui, sans-serif;
+  --fonte-texto: 'Lora Variable', Georgia, serif;
+
+  /* Todos os títulos de seção e de página. O mais longo, "Quem está por trás da Vasos &
+     Cia Floripa?", cabe em duas linhas, com o nome da loja na segunda. */
+  --texto-titulo: clamp(min(2.2rem, 8.9vw), 3.8vw, 3.6rem);
+  --texto-subtitulo: 1.6rem;
+  /* A frase embaixo do título de cada seção e de cada página. */
+  --texto-descricao: 1.25rem;
+  --texto-corpo: 1.125rem;
+
+  --largura-conteudo: 77.5rem;
+  --margem-pagina: clamp(1rem, 3vw, 2.5rem);
+  --espaco-secao: clamp(4.5rem, 9vw, 8rem);
+  --altura-cabecalho: 5.25rem;
+  /* Logo no topo da página, antes de encolher para o cabeçalho. */
+  --logo-grande: min(23.5rem, 37svh, 28.5vw);
+  --descida-da-logo: clamp(5.25rem, 23svh - 4.5rem, 8.75rem);
+  --tamanho-da-frase: clamp(2rem, min(3.1vw, 5.6svh), 3.4rem);
+  --tamanho-do-vaso: min(54vw, 96svh, 53rem);
+  --distancia-do-vaso: clamp(-1rem, 0.5vw, 2rem);
+  /* Espaço livre entre a margem e a planta. Logo e textos ficam no meio dele. */
+  --coluna-da-abertura: calc(
+    100vw - 2 * var(--margem-pagina) - 1.05 * var(--tamanho-do-vaso) -
+      var(--distancia-do-vaso)
+  );
+  --recuo-da-logo: calc((var(--coluna-da-abertura) - var(--logo-grande) * 640 / 478) / 2);
+
+  --raio-grande: 1.75rem;
+  --raio-pequeno: 0.75rem;
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --texto-descricao: 1.125rem;
+    --logo-grande: min(12.25rem, 51vw);
+    --descida-da-logo: 5.25rem;
+    --tamanho-do-vaso: min(112vw, 31rem);
+    --coluna-da-abertura: calc(100vw - 2 * var(--margem-pagina));
+  }
+}

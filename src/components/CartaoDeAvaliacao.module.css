@@ -1,0 +1,109 @@
+.cartao {
+  display: flex;
+  flex: none;
+  min-height: var(--altura-do-cartao);
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  scroll-snap-align: start;
+}
+
+.cartao:not(.soTexto) {
+  background: white;
+}
+
+.fotos {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.fotos button {
+  width: calc(var(--altura-do-cartao) * 5 / 8);
+  height: var(--altura-do-cartao);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.fotos button:focus-visible {
+  outline-offset: -5px;
+}
+
+.fotos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--curva-suave);
+}
+
+.fotos button:hover img {
+  transform: scale(1.04);
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 21.5rem;
+  padding: 1.75rem;
+}
+
+.texto {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+/* Sem foto, o cartão é mais estreito e ganha um pouco de cor. */
+.soTexto {
+  composes: aquarela from '../styles/aquarela.module.css';
+}
+
+.soTexto .conteudo {
+  width: 22rem;
+}
+
+.soTexto .texto {
+  color: var(--cor-mata-funda);
+}
+
+.autor {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: auto;
+  color: var(--cor-texto-suave);
+  font: 500 0.9375rem/1.3 var(--fonte-interface);
+}
+
+.autor strong {
+  display: block;
+  color: var(--cor-texto);
+  font-size: 1rem;
+}
+
+.google {
+  flex: none;
+  width: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .cartao {
+    flex-direction: column;
+    width: min(21rem, 84vw);
+  }
+
+  .fotos button {
+    flex: 1;
+    width: auto;
+    height: 17rem;
+  }
+
+  .conteudo,
+  .soTexto .conteudo {
+    flex: 1;
+    width: auto;
+  }
+}

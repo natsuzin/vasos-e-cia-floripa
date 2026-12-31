@@ -1,0 +1,115 @@
+/* Degradê só de verdes escuros, para as palavras em verde claro se destacarem. */
+.secao {
+  --linha: rgb(255 255 255 / 0.2);
+
+  display: flex;
+  flex-direction: column;
+  /* Ocupa a tela, como as outras seções. */
+  min-height: calc(100svh - var(--altura-cabecalho));
+  padding: clamp(1.25rem, 3svh, 5rem)
+    calc(var(--margem-pagina) + max(0rem, (100% - var(--largura-conteudo)) / 2)) 1.5rem;
+  background: linear-gradient(135deg, #03190d, #07301b 50%, #0d4a2a);
+  color: white;
+}
+
+/* Fica no meio do espaço que sobra em telas altas. */
+.convite {
+  display: grid;
+  gap: clamp(1.1rem, 2.6svh, 1.9rem);
+  justify-items: center;
+  margin-block: auto;
+  text-align: center;
+}
+
+.logo {
+  width: clamp(14rem, 33.4svh, 24rem);
+  height: auto;
+}
+
+.contatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem 1.75rem;
+  justify-content: center;
+  margin-block: clamp(0.5rem, 1.3svh, 1rem);
+}
+
+.convite p {
+  font-size: var(--texto-descricao);
+}
+
+.convite strong {
+  color: var(--cor-broto);
+  font-weight: 600;
+}
+
+.paginas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  justify-content: center;
+  color: var(--cor-broto);
+  font: 500 1.125rem/1.6 var(--fonte-interface);
+}
+
+.creditos a {
+  text-decoration: none;
+}
+
+.creditos a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.creditos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linha);
+  font: 400 0.9375rem/1.6 var(--fonte-interface);
+}
+
+.aviso {
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+}
+
+.autoria {
+  text-align: right;
+}
+
+.autoria strong {
+  color: var(--cor-broto);
+  font-weight: 600;
+}
+
+.assinatura {
+  color: var(--cor-broto);
+}
+
+@media (max-width: 760px) {
+  .contatos {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .paginas {
+    column-gap: 1.1rem;
+  }
+
+  .autoria {
+    text-align: left;
+  }
+
+  /* Área de toque confortável para o dedo. */
+  .autoria a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+}

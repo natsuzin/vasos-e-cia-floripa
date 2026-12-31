@@ -1,0 +1,200 @@
+.abertura,
+.grupos {
+  display: grid;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding-inline: var(--margem-pagina);
+}
+
+.abertura {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.introducao h1,
+.grupo h2 {
+  color: var(--cor-mata-funda);
+}
+
+.introducao p {
+  margin-top: 0.75rem;
+  font-size: var(--texto-descricao);
+}
+
+.introducao .aviso {
+  width: fit-content;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--raio-pequeno);
+  background: color-mix(in srgb, var(--cor-broto) 65%, white);
+  color: var(--cor-mata-funda);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Vaso com as linhas que mostram onde se mede a altura e a boca. */
+.exemplo {
+  --cm: 3.1px;
+  --linha: 1.5px solid var(--cor-mata);
+
+  display: grid;
+  grid-template:
+    '. boca' auto
+    'altura vaso' auto / auto auto;
+  gap: 0.6rem 0.9rem;
+  margin-right: clamp(1rem, 5vw, 4.5rem);
+  color: var(--cor-mata-funda);
+  font: 600 1.05rem/1.2 var(--fonte-interface);
+}
+
+.boca,
+.altura {
+  display: grid;
+  gap: 0.5rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.exemplo > :last-child {
+  grid-area: vaso;
+}
+
+.boca {
+  grid-area: boca;
+}
+
+.altura {
+  grid-area: altura;
+  grid-template-columns: auto auto;
+}
+
+.boca::after {
+  width: 100%;
+  height: 0.6rem;
+  border: var(--linha);
+  border-block: 0;
+  background: linear-gradient(var(--cor-mata), var(--cor-mata)) center / 100% 1.5px
+    no-repeat;
+  content: '';
+}
+
+.altura::after {
+  width: 0.6rem;
+  height: 100%;
+  border: var(--linha);
+  border-inline: 0;
+  background: linear-gradient(var(--cor-mata), var(--cor-mata)) center / 1.5px 100%
+    no-repeat;
+  content: '';
+}
+
+.grupos {
+  /* Quanto cada centímetro do vaso ocupa na tela. É o mesmo em todos, para comparar. */
+  --cm: clamp(1.7px, 0.19vw, 2.5px);
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-bottom: clamp(3rem, 5vw, 5rem);
+}
+
+.grupo {
+  --inicio-da-aquarela: 0%;
+  --veu-no-meio: 0.12;
+  --veu-embaixo: 0;
+
+  composes: aquarela from '../styles/aquarela.module.css';
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding: 1.75rem 1.75rem 1.5rem;
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+}
+
+/* Em cartões largos, a pintura cresce junto, para não aparecer a emenda. */
+.grupos .grupo {
+  background-size: auto, max(44rem, 100%), auto;
+}
+
+.grupo h2 {
+  font-size: 1.75rem;
+}
+
+.grupo ul {
+  display: flex;
+  align-items: end;
+  justify-content: space-evenly;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grupo li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding-bottom: 1.25rem;
+  font: 400 0.95rem/1.2 var(--fonte-interface);
+  white-space: nowrap;
+}
+
+.grupo strong {
+  color: var(--cor-mata-funda);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Fora do fluxo, para a segunda linha da legenda não levantar o vaso do chão. */
+.grupo li span {
+  position: absolute;
+  bottom: 0;
+}
+
+@media (max-width: 940px) {
+  .grupos {
+    --cm: min(0.4vw, 2.5px);
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grupo {
+    gap: 1.25rem;
+    padding: 1.25rem 0.75rem;
+  }
+
+  .grupo h2 {
+    padding-inline: 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  .grupo ul {
+    gap: 0.25rem;
+  }
+
+  .grupo strong {
+    font-size: 1rem;
+  }
+
+  .grupo:not(:has(span)) li {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .abertura {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+  }
+
+  .exemplo {
+    --cm: 2.4px;
+
+    justify-self: center;
+    margin-right: 3.5rem;
+  }
+}

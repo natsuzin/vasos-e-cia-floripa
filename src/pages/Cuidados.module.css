@@ -1,0 +1,134 @@
+.conteudo {
+  --largura-da-foto: 32rem;
+  /* A dica mais longa, em uma linha, e uma folga pequena. */
+  --largura-do-texto: 36.5rem;
+  --vao: clamp(2rem, 3.2vw, 3.25rem);
+
+  /* O índice e as plantas formam um conjunto só, no meio da página. */
+  display: grid;
+  grid-template-columns:
+    11rem
+    minmax(0, calc(var(--largura-da-foto) + var(--vao) + var(--largura-do-texto)));
+  justify-content: center;
+  column-gap: clamp(3rem, 5.8vw, 7rem);
+  padding-inline: var(--margem-pagina);
+}
+
+.topo {
+  padding-block: clamp(2rem, 4.5vw, 4rem) 1rem;
+}
+
+.topo h1 {
+  color: var(--cor-mata-funda);
+}
+
+.topo p {
+  margin-top: 1.25rem;
+  font-size: var(--texto-descricao);
+}
+
+.planta {
+  /* Em telas menores, quem cede espaço é a foto. */
+  --foto: min(var(--largura-da-foto), 100% - var(--texto) - var(--vao));
+  --texto: min(var(--largura-do-texto), 58%);
+
+  display: grid;
+  grid-template:
+    'foto nome' auto
+    'foto texto' auto / var(--foto) var(--texto);
+  column-gap: var(--vao);
+  align-items: center;
+  /* Enche a tela abaixo do cabeçalho. Assim, a planta para bem no meio. */
+  min-height: calc(100svh - var(--altura-cabecalho));
+  padding-block: 1.5rem;
+}
+
+/* Um lado de cada vez, para a leitura não ficar igual do começo ao fim. */
+.planta:nth-of-type(even) {
+  /* A foto vem logo depois da linha mais longa, à mesma distância em todas. */
+  grid-template:
+    'nome foto' auto
+    'texto foto' auto / fit-content(var(--texto)) var(--foto);
+}
+
+/* Um texto que quebra em duas linhas não alarga o bloco à toa. */
+.planta:nth-of-type(even) .texto dd {
+  max-width: 33rem;
+}
+
+.foto {
+  grid-area: foto;
+  /* Cabe inteiro na tela quando a pessoa escolhe a planta no índice. */
+  height: clamp(25rem, min(42vw, 100svh - var(--altura-cabecalho) - 3rem), 40rem);
+}
+
+/* O nome e o texto se encontram no meio da altura da foto. */
+.nome {
+  grid-area: nome;
+  align-self: end;
+}
+
+.nome h2 {
+  color: var(--cor-mata-funda);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+}
+
+.texto {
+  grid-area: texto;
+  align-self: start;
+}
+
+.texto dl {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.5rem 0;
+}
+
+.texto dt {
+  color: var(--cor-mata-funda);
+  font: 600 1.0625rem/1.3 var(--fonte-interface);
+}
+
+.texto dd {
+  margin: 0.2rem 0 0;
+  line-height: 1.5;
+}
+
+.dica {
+  width: fit-content;
+  padding: 0.9rem 1.1rem;
+  font-size: 1rem;
+  text-wrap: wrap;
+  border-radius: var(--raio-pequeno);
+  background: white;
+}
+
+@media (max-width: 960px) {
+  /* O índice deitado também cobre o topo da tela. */
+  :global(html):has(.conteudo) {
+    scroll-padding-top: calc(var(--altura-cabecalho) + 3.25rem);
+  }
+
+  .conteudo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planta {
+    min-height: 0;
+  }
+
+  .plantas {
+    padding-bottom: 3rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .planta,
+  .planta:nth-of-type(even) {
+    grid-template: 'nome' 'foto' 'texto' / minmax(0, 1fr);
+  }
+
+  .nome {
+    margin-bottom: 1.25rem;
+  }
+}
